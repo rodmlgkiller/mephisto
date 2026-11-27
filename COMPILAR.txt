@@ -1,0 +1,9 @@
+CÓDIGO FUENTE DE MEPHISTO (C# 5 para .NET Framework 4)
+======================================================
+
+- build.bat compila con el csc.exe que ya trae Windows 10/11: no hace falta Visual Studio ni instalar nada.
+- Para compilar: copia aquí la carpeta "assets" de la release (de ahí salen el icono del .exe y la lista de imágenes
+  que Mephisto comprueba al abrirse) y ejecuta build.bat. Genera:
+    Mephisto.exe       el programa (necesita la carpeta assets junto a él para funcionar)
+    tools\mcli.exe     versión de consola para diagnóstico (--cap, --find, --ocr, --identify, --checkassets...)
+- Basado en Charge-Grinder (github.com/Walpth/Charge-Grinder). Licencia GPLv3 (ver LICENSE en la carpeta principal).

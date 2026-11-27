@@ -1,0 +1,12 @@
+# builds: compile with build.bat (Mephisto.exe and tools\mcli.exe)
+*.exe
+tools/
+
+# data of the PC where it runs: options, presets, logs, debug captures, icons learned there, release zips
+settings.json
+presets/
+logs/
+debug/
+assets/custom/
+release/
+.write_test

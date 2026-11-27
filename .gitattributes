@@ -1,0 +1,4 @@
+# build.bat must keep CRLF everywhere (also in GitHub's "Download ZIP"): cmd.exe misreads labels in LF-only files
+*.bat -text
+*.png binary
+*.ico binary

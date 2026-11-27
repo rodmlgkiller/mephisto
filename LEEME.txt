@@ -1,0 +1,134 @@
+MEPHISTO 0.2.4 - PILOTO AUTOMÁTICO PARA LIMBUS COMPANY
+=====================================================
+
+Mephisto juega por ti las tareas repetitivas de Limbus Company: Mirror Dungeon, Luxcavations de Hilo y EXP,
+recompensas... Tú montas una secuencia ("preset") y la ejecutas con un botón, a una hora, o al encender el PC.
+Funciona mirando la pantalla y moviendo el ratón/teclado como lo harías tú. No modifica el juego.
+
+
+1. REQUISITOS
+-------------
+  - Windows 10 u 11 de 64 bits. No hay que instalar nada más: usa .NET Framework 4.8 y el reconocimiento de
+    texto (OCR) que ya traen Windows 10/11.
+  - Limbus Company de Steam, con el juego EN INGLÉS (Settings → Language → English).
+  - Resolución del juego 1920x1080, en pantalla completa o ventana sin bordes. Otras resoluciones 16:9 pueden
+    funcionar, pero peor.
+  - Recomendado: tener instalado el idioma "English (United States)" en Windows para que el OCR lea mejor el
+    juego (no hace falta poner Windows en inglés). Si tu Windows está solo en español, funciona igual, solo
+    que con algo menos de precisión. Para añadirlo:
+        Configuración → Hora e idioma → Idioma y región → Agregar un idioma → English (United States)
+    (basta con las funciones básicas; desmarca "Establecer como idioma de Windows").
+  - Mientras juega, el juego tiene que estar delante y no debes usar el ratón (usa el ratón de verdad).
+
+
+2. INSTALACIÓN
+--------------
+  1. DESCOMPRIME EL ZIP ENTERO (clic derecho → "Extraer todo...") en una carpeta tuya, por ejemplo el Escritorio
+     o Documentos\Mephisto (no hace falta instalar; mejor no en "Archivos de programa").
+     NO abras Mephisto.exe desde dentro del ZIP ni desde la descarga del navegador: así solo se copia el .exe a
+     una carpeta temporal y falta todo lo demás.
+  2. Abre Mephisto.exe desde la carpeta extraída. Tiene que seguir junto a la carpeta assets (si quieres tenerlo
+     en el Escritorio, crea un acceso directo; no muevas el .exe solo).
+  3. La primera vez Windows puede avisar "Windows protegió su PC" porque el programa no está firmado:
+     pulsa "Más información" → "Ejecutar de todas formas". Algún antivirus puede desconfiar de un programa
+     que mueve el ratón; si lo bloquea, añade la carpeta como excepción.
+  4. Mephisto guarda sus cosas en su carpeta: presets\ (tus secuencias), settings.json (opciones),
+     logs\ (registro) y debug\ (capturas cuando algo falla).
+  5. Para actualizar a otra versión: descomprime el ZIP nuevo entero en una carpeta nueva y copia en ella tu carpeta
+     presets y tu settings.json. No copies solo el Mephisto.exe nuevo sobre la versión vieja.
+
+
+3. PRIMEROS PASOS
+-----------------
+  1. Abre Limbus Company y déjalo en el lobby.
+  2. Abre Mephisto. A la izquierda tienes los presets de ejemplo:
+       - Rutina diaria: Mirror Dungeon → Lux de Hilo x3 → Lux de EXP x1.
+       - Solo Luxcavation: Hilo y EXP.
+       - Ryōshū (House of Spiders): la estrategia de Ryōshū en Mirror Dungeon (ver más abajo).
+       - Recompensas MD con bonus: reclama recompensas de Mirror Dungeon que dejaste pendientes.
+  3. Selecciona un paso (columna del centro) y configúralo a la derecha. LO MÁS IMPORTANTE:
+       - "Equipo": escribe el nombre de TU equipo tal como sale en la lista TEAMS del juego
+         (si lo dejas vacío usa el equipo que esté seleccionado en el juego).
+       - "Sinners": haz clic en los sinners en el orden en que quieres desplegarlos (vacío = los del equipo).
+  4. Pulsa EJECUTAR (o F9). Tras una cuenta atrás Mephisto pone el juego delante y empieza.
+       F8 = pausa / seguir     F10 = detener     F9 = ejecutar el preset seleccionado
+     Si mueves el ratón o cambias de ventana se PAUSA solo: vuelve al juego y pulsa F8.
+  5. Opciones → "Diagnóstico" te dice qué pantalla reconoce Mephisto (útil para comprobar que te funciona).
+
+
+4. QUÉ PUEDE HACER
+------------------
+  Pasos que puedes encadenar en un preset:
+  - Mirror Dungeon (Mirror of Sisyphe, MD8): partidas completas de 5 pisos, Normal o Difícil.
+  - Luxcavation de Hilo (Thread) y de EXP con "Consecutive Battle xN" (un solo combate con N veces la
+    recompensa, hasta x10). Por defecto el nivel/etapa más alto disponible.
+  - Recompensas MD: reclamar las recompensas de Mirror Dungeon que dejaste pendientes ("To Window"),
+    con los bonus semanales, sin empezar otra partida.
+  - Misiones del pase: recoger las recompensas de las misiones del Limbus Pass.
+  - Enkephalin: convertir la Enkephalin acumulada en módulos (nunca usa Lunacy).
+  - Esperar N minutos.
+
+  Mirror Dungeon, opciones del paso:
+  - Dificultad (Mephisto la cambia si el juego tiene otra), palabra clave de los regalos E.G.O, gracias
+    iniciales (botones Ninguna / Recomendadas / Todas), qué hacer con las recompensas al terminar
+    (reclamar, con bonus semanal, solo con bonus o dejarlas pendientes, renunciar).
+  - Búsqueda de regalos E.G.O: hasta 3 regalos (nombre en inglés, como en el juego) que se compran con
+    Starlight al empezar. La primera vez que busca un regalo prueba los iconos leyendo el nombre (tarda un
+    poco); después recuerda su icono.
+  - Tiendas: comprar regalos de la palabra clave y los que marques por icono, el cambio a Skill 3 de los
+    sinners que elijas, un Coste mínimo que no se gasta, y fusiones SOLO de las recetas que marques.
+  - Estrategia de Ryōshū (House of Spiders): busca "Spiderweb Entangled in Red" al empezar, todos
+    defienden/esquivan los primeros turnos, nadie se cura ni se revive, compra la Skill 3 de Ryōshū y no
+    despliega a Gregor ni a Meursault. Necesita Blade of the House of Spiders Ryōshū en el equipo; pon el
+    nombre de tu equipo para esta estrategia en el paso.
+
+
+5. AUTOMÁTICO: HORARIOS, AL ABRIR Y AL ENCENDER EL PC
+------------------------------------------------------
+  - "Programar" (arriba): tareas a una hora y días concretos con el preset que elijas. Puede abrir Limbus
+    desde Steam si está cerrado, llegar solo al lobby y cerrarlo al terminar.
+  - Opciones → "Al abrir Mephisto: ejecutar un preset": cada vez que se abre Mephisto sale un aviso con cuenta
+    atrás; si no lo cancelas, abre Limbus desde Steam si hace falta y hace el preset elegido.
+  - Opciones → "Abrir Mephisto al iniciar Windows": arranca escondido en la bandeja (junto al reloj). Junto con
+    la opción anterior, el preset se hace solo al encender el PC. "Solo una vez al día" evita repetirlo si
+    reinicias. Doble clic en el icono de la bandeja para ver Mephisto; clic derecho → Salir para cerrarlo.
+  - En lo automático, si usas el PC mientras juega se pausa, y sigue solo cuando lleves 1 minuto sin tocarlo.
+  - Preset → "Pasar Enkephalin a módulos": convierte la Enkephalin antes de cada paso; si aun así no hay
+    módulos suficientes para un paso, ese paso se salta.
+
+
+6. AVISOS IMPORTANTES
+---------------------
+  - Automatizar el juego va contra los términos de servicio de Project Moon y podría acarrear sanciones en tu
+    cuenta. Úsalo bajo tu responsabilidad.
+  - El juego DETECTA la entrada simulada: su archivo CommonLib.dll cuenta cuántos clics y teclas son reales y
+    cuántos generados por programas (como los de Mephisto), y en las Mirror Dungeon prepara esas cifras para
+    enviarlas al servidor (MirrorDungeonInputAnalytics). También detecta el driver "Interception" que usan otros
+    bots para disimular. No se sabe qué hace Project Moon con esos datos, pero puede saber que una partida de
+    Mirror Dungeon la jugó un programa. Mephisto no intenta esconderse: decide sabiendo esto.
+  - Mephisto nunca gasta Lunacy: si el juego pide comprar módulos o Enkephalin, cancela y se detiene.
+  - Perder una Luxcavation no gasta módulos, pero usa un equipo capaz (las etapas de EXP con oleadas necesitan
+    un equipo completo).
+  - Las ventanas que pongas encima del juego (un vídeo, etc.) no molestan, pero el juego no puede estar
+    minimizado y el ratón es el tuyo: no lo uses mientras trabaja.
+
+
+7. SI ALGO NO VA
+----------------
+  - "Falta la carpeta assets", "faltan N imágenes" o "template not found": Mephisto.exe no está junto a su carpeta
+    assets (casi siempre por abrirlo dentro del ZIP). Descomprime el ZIP entero y ábrelo desde la carpeta extraída.
+  - "No encuentro Limbus Company": abre el juego antes (o usa las opciones que lo abren desde Steam).
+  - No reconoce pantallas / se queda quieto: comprueba que el juego está en inglés y a 1920x1080, y usa
+    Opciones → "Diagnóstico". En la carpeta debug\ hay capturas de lo que vio cuando falló y en logs\ el registro.
+  - Se pausa sin parar: estás moviendo el ratón o el juego no está delante. Pulsa F8 para seguir.
+  - El juego no cabe en 16:9 o tiene otra escala: ponlo a pantalla completa 1920x1080.
+  - Estilo de interfaz «Dark» (botón ↻ del vestíbulo → Change UI Style): Mephisto solo reconoce el estilo «Default».
+    Con Opciones → «Estilo «Dark» del juego: pasar a «Default» mientras juega» (activada por defecto) lo cambia él
+    solo al empezar y lo devuelve a «Dark» al terminar. Si la desactivas y el juego está en Dark, se detiene con un aviso.
+
+
+8. LICENCIA Y CRÉDITOS
+----------------------
+Basado en Charge-Grinder de Walpth (github.com/Walpth/Charge-Grinder): plantillas de imagen y lógica de la
+Mirror Dungeon portadas a C#. Licencia GPLv3 (archivo LICENSE). El código fuente está en la carpeta
+codigo-fuente\ (se compila con build.bat, sin instalar nada, en cualquier Windows 10/11).
